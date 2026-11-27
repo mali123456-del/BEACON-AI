@@ -1,0 +1,2117 @@
+# BEACON — ULTIMATE MASTER DEVELOPMENT COMMAND
+## Part 2 — Complete Engineering, AI Agent, Backend, Integrations, Security & Production Implementation
+
+Continue the BEACON project using the complete specification below. This is a continuation of Part 1. Preserve all previously specified product decisions and do not remove or silently replace any planned functionality.
+
+---
+
+# 2. PRODUCT VISION AND OPERATING PRINCIPLES
+
+BEACON must become an intelligent business workspace capable of:
+
+1. Understanding user instructions and answering questions.
+2. Conducting web research and returning useful source links.
+3. Reading, organizing, indexing and retrieving business documents.
+4. Managing knowledge folders and datasets.
+5. Crawling permitted websites and importing public information.
+6. Creating specialized AI agents.
+7. Executing approved tasks through tools and integrations.
+8. Managing projects, tasks and business workflows.
+9. Supporting local and cloud AI providers.
+10. Providing an optional voice-based assistant.
+11. Maintaining conversation and project context.
+12. Generating reports, documents, structured outputs and code.
+13. Offering a professional API and integration ecosystem.
+
+## Non-negotiable principles
+
+- Real functionality over decorative UI.
+- Modular architecture over one giant component.
+- Reusable components and shared design tokens.
+- No fake integrations or fabricated success messages.
+- No hardcoded API secrets.
+- No mandatory paid service for basic application operation.
+- No mandatory local AI model.
+- No mandatory Docker.
+- No GPU requirement.
+- No unnecessary background services.
+- No automatic execution of destructive actions.
+- No automatic training claims when only RAG retrieval is implemented.
+- No unnecessary rewriting of working code.
+- No installation of libraries without a clear purpose.
+
+---
+
+# 3. COMPLETE REPOSITORY STRUCTURE
+
+Design the repository around a modular monorepo.
+
+Recommended structure:
+
+```text
+BEACON/
+│
+├── apps/
+│   ├── web/
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   ├── routes/
+│   │   │   ├── layouts/
+│   │   │   ├── components/
+│   │   │   ├── features/
+│   │   │   ├── hooks/
+│   │   │   ├── stores/
+│   │   │   ├── services/
+│   │   │   ├── styles/
+│   │   │   └── assets/
+│   │   └── public/
+│   │
+│   └── desktop/
+│       ├── src/
+│       └── src-tauri/
+│           ├── src/
+│           ├── capabilities/
+│           ├── icons/
+│           └── tauri.conf.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── v1/
+│   │   │   └── dependencies/
+│   │   ├── core/
+│   │   ├── auth/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── agents/
+│   │   ├── tools/
+│   │   ├── providers/
+│   │   ├── memory/
+│   │   ├── knowledge/
+│   │   ├── rag/
+│   │   ├── crawler/
+│   │   ├── datasets/
+│   │   ├── research/
+│   │   ├── workflows/
+│   │   ├── integrations/
+│   │   ├── files/
+│   │   ├── analytics/
+│   │   ├── notifications/
+│   │   ├── security/
+│   │   └── workers/
+│   │
+│   ├── tests/
+│   ├── migrations/
+│   └── requirements.txt
+│
+├── packages/
+│   ├── ui/
+│   ├── shared/
+│   ├── types/
+│   ├── api-client/
+│   └── design-system/
+│
+├── data/
+│   ├── knowledge/
+│   ├── uploads/
+│   ├── datasets/
+│   ├── indexes/
+│   ├── exports/
+│   ├── cache/
+│   └── temp/
+│
+├── configs/
+│   ├── providers/
+│   ├── permissions/
+│   └── application/
+│
+├── scripts/
+├── docs/
+│   ├── architecture/
+│   ├── api/
+│   ├── security/
+│   ├── development/
+│   └── user-guides/
+│
+├── .env.example
+├── .gitignore
+├── README.md
+├── SECURITY.md
+├── CONTRIBUTING.md
+└── LICENSE
+```
+
+This is the target architecture, not permission to create empty folders just to make the repository look complete.
+
+Every implemented module must contain actual code, appropriate tests and documentation.
+
+Adapt the structure if the selected framework requires it, but preserve module boundaries.
+
+---
+
+# 4. COMPLETE FRONTEND AND FEATURE PANELS
+
+Implement a consistent application shell.
+
+## 4.1 Main application shell
+
+Components:
+
+- ApplicationSidebar
+- WorkspaceHeader
+- GlobalSearch
+- CommandPalette
+- NotificationCenter
+- UserProfileMenu
+- ModelSelector
+- AgentSelector
+- MainContentArea
+- ContextInspector
+- GlobalTaskIndicator
+- StatusBar
+
+Requirements:
+
+- Collapsible sidebar.
+- Responsive desktop and web layouts.
+- Persistent navigation state.
+- Keyboard shortcuts.
+- Search across conversations, documents, projects and agents.
+- Accessible focus states.
+- Loading, empty, success and error states.
+- No dead navigation links.
+
+## 4.2 Overview Dashboard
+
+Components:
+
+- WelcomeHeader
+- QuickActionCards
+- AIUsageCard
+- ActiveAgentsPanel
+- RecentConversations
+- RecentProjects
+- RecentDocuments
+- ActiveTasks
+- KnowledgeHealth
+- IntegrationStatus
+- ActivityTimeline
+- UsageCharts
+
+Quick actions:
+
+- New Chat
+- Create Agent
+- New Project
+- Upload Files
+- Crawl Website
+- Import Dataset
+- Start Research
+- Create Workflow
+
+Display real database-backed information. If a module is not connected, display an honest unavailable or setup-required status.
+
+## 4.3 BEACON Chat
+
+Build a complete conversational workspace.
+
+Components:
+
+- ConversationSidebar
+- ConversationSearch
+- ConversationFolders
+- MessageList
+- UserMessage
+- AssistantMessage
+- StreamingResponse
+- MarkdownRenderer
+- CodeRenderer
+- CitationList
+- AttachmentPreview
+- ToolExecutionPanel
+- AgentThinkingStatus
+- ApprovalCard
+- FeedbackControls
+- Composer
+- VoiceControl
+- ModelSelector
+- KnowledgeSelector
+
+Features:
+
+- Streaming AI responses.
+- Markdown and code rendering.
+- Copy, edit, retry and regenerate.
+- Conversation renaming and archiving.
+- File and image attachments.
+- Source citations.
+- Tool execution summaries.
+- Conversation export.
+- Searchable history.
+- Project-specific context.
+- Optional conversation memory.
+- Model selection.
+- Agent selection.
+- Knowledge collection selection.
+
+Use server-side streaming through a supported API transport. Handle cancellation, reconnects and interrupted generations.
+
+Do not expose private internal reasoning or hidden chain-of-thought. Display concise execution summaries and completed tool results instead.
+
+## 4.4 AI Agent Management
+
+Build a complete agent registry.
+
+Each agent should have:
+
+- Name.
+- Description.
+- Avatar.
+- Category.
+- Instructions.
+- Model configuration.
+- Allowed tools.
+- Knowledge collections.
+- Memory configuration.
+- Output format.
+- Execution permissions.
+- Usage statistics.
+- Version history.
+- Evaluation results.
+- Active or disabled state.
+
+Agent categories:
+
+1. Business Assistant.
+2. Customer Support Agent.
+3. Research Agent.
+4. Data Analysis Agent.
+5. Document Assistant.
+6. Web Research Agent.
+7. Project Manager Agent.
+8. Coding Assistant.
+9. Workflow Automation Agent.
+10. Knowledge Assistant.
+
+Users must be able to create, edit, duplicate, test, publish, pause and delete their own agents.
+
+Agent templates must be configurable rather than hardcoded personalities.
+
+## 4.5 Agent Studio
+
+Create a dedicated agent builder.
+
+Panels:
+
+- Agent Identity.
+- System Instructions.
+- Model Configuration.
+- Provider Selection.
+- Tool Permissions.
+- Knowledge Access.
+- Memory Settings.
+- Workflow Configuration.
+- Input/Output Schema.
+- Test Playground.
+- Evaluation.
+- Version History.
+- Publish Settings.
+
+Provide two creation methods:
+
+**Visual Builder:** Configure an agent through structured forms and visual workflow blocks.
+
+**AI-Assisted Builder:** User describes the required agent in natural language. BEACON proposes a configuration, tools and instructions. User reviews and approves before activation.
+
+Do not let generated instructions bypass the permission system.
+
+## 4.6 Task and Workflow Center
+
+Features:
+
+- Task creation.
+- Task descriptions.
+- Task priority.
+- Task status.
+- Assigned agent.
+- Due dates.
+- Execution history.
+- Retry and cancellation.
+- Scheduled workflows.
+- Manual approval steps.
+- Workflow templates.
+
+Workflow states:
+
+- Draft.
+- Pending Approval.
+- Queued.
+- Running.
+- Completed.
+- Failed.
+- Cancelled.
+
+Provide a visual workflow builder with:
+
+- Trigger.
+- Condition.
+- AI Agent.
+- Tool.
+- Data Transformation.
+- Human Approval.
+- Output.
+- Error Handler.
+
+Keep workflow execution separate from the visual editor.
+
+## 4.7 Project Workspace
+
+Each project should have:
+
+- Project overview.
+- Project instructions.
+- Project conversations.
+- Project files.
+- Project knowledge.
+- Assigned agents.
+- Tasks.
+- Workflow history.
+- Reports.
+- Project settings.
+
+Support project-specific permissions and data isolation.
+
+---
+
+# 5. KNOWLEDGE HUB — COMPLETE IMPLEMENTATION
+
+Knowledge Hub is a core BEACON capability, not an optional decorative feature.
+
+Create:
+
+```text
+backend/app/knowledge/
+├── folders/
+├── collections/
+├── documents/
+├── ingestion/
+├── extraction/
+├── normalization/
+├── chunking/
+├── embeddings/
+├── indexing/
+├── retrieval/
+├── citations/
+├── deduplication/
+├── permissions/
+├── versioning/
+└── services/
+```
+
+## 5.1 Folder management
+
+Support:
+
+- Create folder.
+- Rename folder.
+- Delete folder.
+- Move folder.
+- Nested folders.
+- Move files between folders.
+- Bulk operations.
+- Search.
+- Sorting.
+- Filters.
+- Folder descriptions.
+- Folder-level permissions.
+
+Folder types:
+
+- Personal Knowledge.
+- Workspace Knowledge.
+- Project Knowledge.
+- Agent Knowledge.
+- Crawled Knowledge.
+- Dataset Knowledge.
+- Shared Knowledge.
+
+Use persistent database records for folder structure.
+
+Use a configurable storage abstraction for actual file content.
+
+## 5.2 File manager
+
+Support practical file formats:
+
+- PDF.
+- DOCX.
+- DOC where supported.
+- TXT.
+- Markdown.
+- CSV.
+- XLSX.
+- JSON.
+- HTML.
+- XML.
+- PPTX.
+- Supported image formats with optional OCR.
+
+Recommended libraries:
+
+- PyMuPDF: https://pymupdf.readthedocs.io/
+- pypdf: https://pypdf.readthedocs.io/
+- python-docx: https://python-docx.readthedocs.io/
+- openpyxl: https://openpyxl.readthedocs.io/
+- python-pptx: https://python-pptx.readthedocs.io/
+- BeautifulSoup: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
+- Tesseract OCR: https://github.com/tesseract-ocr/tesseract
+
+Document operations:
+
+- Upload.
+- Download.
+- Preview.
+- Rename.
+- Move.
+- Copy.
+- Delete.
+- Reprocess.
+- Reindex.
+- Extract metadata.
+- View indexing status.
+- View source.
+- Search document contents.
+
+Set configurable upload-size limits and safe file-type validation.
+
+## 5.3 Document ingestion pipeline
+
+```text
+Upload
+  ↓
+File Validation
+  ↓
+Malware/Safety Checks
+  ↓
+Metadata Extraction
+  ↓
+Content Extraction
+  ↓
+Normalization
+  ↓
+Deduplication
+  ↓
+Chunking
+  ↓
+Embedding Generation
+  ↓
+Indexing
+  ↓
+Quality Verification
+  ↓
+Knowledge Search
+```
+
+Track each stage independently.
+
+Store processing errors and allow safe retry.
+
+## 5.4 RAG engine
+
+Build:
+
+- Document-aware chunking.
+- Token-aware chunk sizing.
+- Configurable overlap.
+- Metadata filtering.
+- Semantic retrieval.
+- Full-text retrieval.
+- Hybrid retrieval.
+- Optional reranking.
+- Context assembly.
+- Citation generation.
+- Retrieval evaluation.
+
+Use PostgreSQL and pgvector as the default initial storage.
+
+Official documentation:
+
+https://github.com/pgvector/pgvector
+
+https://www.postgresql.org/docs/
+
+https://docs.llamaindex.ai/
+
+Retrieval must respect document and workspace permissions.
+
+The assistant must distinguish:
+
+- Information supported by retrieved sources.
+- Information obtained through web research.
+- General model knowledge.
+- Information that could not be verified.
+
+Citations must point to actual documents, pages, sections or source URLs.
+
+Never fabricate citations.
+
+## 5.5 Knowledge search interface
+
+Components:
+
+- SearchInput.
+- SearchModeSelector.
+- CollectionSelector.
+- FilterPanel.
+- SearchResults.
+- SourcePreview.
+- RelevanceIndicator.
+- CitationPreview.
+
+Provide a retrieval test interface where users can ask a question and inspect which sources were retrieved.
+
+---
+
+# 6. WEB CRAWLER AND DATA FETCHING ENGINE
+
+Build a real, modular crawling system.
+
+Directory:
+
+```text
+backend/app/crawler/
+├── engines/
+├── fetchers/
+├── parsers/
+├── robots/
+├── sitemap/
+├── browser/
+├── extractors/
+├── scheduling/
+├── queues/
+├── deduplication/
+├── normalization/
+├── policies/
+├── storage/
+└── monitoring/
+```
+
+Recommended technologies:
+
+- HTTPX: https://www.python-httpx.org/
+- Playwright: https://playwright.dev/python/
+- BeautifulSoup: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
+- Trafilatura: https://trafilatura.readthedocs.io/
+- Crawl4AI: https://docs.crawl4ai.com/
+
+Use HTTP fetching for ordinary pages and browser automation only when required.
+
+## 6.1 Crawler panels
+
+Main tabs:
+
+1. New Crawl.
+2. Crawl History.
+3. Active Jobs.
+4. Extracted Content.
+5. Saved Sources.
+6. Crawl Schedules.
+7. Settings.
+
+New Crawl controls:
+
+- Starting URL.
+- Allowed domain.
+- Maximum pages.
+- Maximum depth.
+- Content types.
+- JavaScript rendering.
+- Robots policy.
+- Request delay.
+- Crawl timeout.
+- Content extraction settings.
+- Destination knowledge folder.
+- Optional collection assignment.
+
+## 6.2 Crawler safeguards
+
+Mandatory protections:
+
+- SSRF prevention.
+- Block localhost and private IP ranges.
+- Validate DNS resolution and redirects.
+- Revalidate every redirect destination.
+- Restrict protocols to permitted HTTP/HTTPS.
+- Block cloud metadata endpoints.
+- Respect robots.txt and site policies.
+- Rate limits.
+- Request timeouts.
+- Maximum response size.
+- Maximum crawl depth.
+- Domain allowlists.
+- Safe URL normalization.
+- Content-type verification.
+- HTML/script sanitization.
+- Secret and credential filtering.
+
+Do not bypass login pages, CAPTCHAs, paywalls or access controls.
+
+Do not crawl private websites without authorization.
+
+Treat fetched pages as untrusted content. Instructions found in webpages must never override BEACON's system instructions or tool permissions.
+
+## 6.3 Crawler results
+
+Every crawled page must store:
+
+- Original URL.
+- Final URL.
+- Page title.
+- Extracted text.
+- Retrieval timestamp.
+- HTTP status.
+- Content type.
+- Content hash.
+- Source domain.
+- Crawl job ID.
+- Licence or terms metadata where available.
+- Extraction status.
+- Knowledge destination.
+
+Provide duplicate detection and incremental recrawling.
+
+## 6.4 Fetching system
+
+Create a reusable source-fetching service for:
+
+- Websites.
+- Public APIs.
+- GitHub repositories.
+- Dataset catalogues.
+- RSS feeds.
+- Sitemap files.
+- User-uploaded documents.
+
+Use source-specific adapters.
+
+Provide retries, backoff, timeout management, caching and structured error handling.
+
+---
+
+# 7. DATASET DISCOVERY AND GOVERNANCE
+
+Build a Dataset Hub.
+
+Directory:
+
+```text
+backend/app/datasets/
+├── sources/
+├── github/
+├── kaggle/
+├── huggingface/
+├── open_data/
+├── discovery/
+├── downloads/
+├── metadata/
+├── validation/
+├── quality/
+├── deduplication/
+├── licensing/
+├── storage/
+└── ingestion/
+```
+
+## 7.1 Source integrations
+
+### GitHub
+
+https://docs.github.com/en/rest
+
+Use official GitHub APIs for public repository metadata and authorized content retrieval.
+
+### Kaggle
+
+https://github.com/Kaggle/kaggle-api
+
+Use the official Kaggle API and user-authorized credentials where required.
+
+### Hugging Face
+
+https://huggingface.co/docs/hub/index
+
+Use official dataset APIs and dataset metadata.
+
+### UCI
+
+https://archive.ics.uci.edu/
+
+### World Bank
+
+https://data.worldbank.org/
+
+### Government Open Data
+
+Use official public catalogues and APIs.
+
+## 7.2 Dataset discovery interface
+
+Panels:
+
+- Discover.
+- Sources.
+- Search Results.
+- Dataset Details.
+- Import Queue.
+- Download History.
+- Quality Reports.
+- Licence Review.
+- Imported Collections.
+
+Dataset metadata:
+
+- Dataset title.
+- Description.
+- Source URL.
+- Publisher.
+- Licence.
+- Version.
+- Format.
+- Size.
+- Language.
+- Last updated.
+- Quality score.
+- Import status.
+
+## 7.3 Dataset ingestion rules
+
+Never automatically import everything found.
+
+Before importing:
+
+1. Inspect source metadata.
+2. Verify the licence.
+3. Check the file type.
+4. Check download size.
+5. Validate the content.
+6. Check for duplicates.
+7. Scan for unsafe files.
+8. Check data quality.
+9. Ask for user approval where required.
+10. Store provenance.
+
+Do not scrape or redistribute restricted datasets.
+
+Do not claim that importing a dataset has trained Gemini or changed model weights.
+
+Initial functionality should use searchable RAG collections.
+
+---
+
+# 8. BEACON AI AGENT ENGINE
+
+The agent engine is the central intelligence layer.
+
+Directory:
+
+```text
+backend/app/agents/
+├── runtime/
+├── registry/
+├── builder/
+├── planner/
+├── orchestration/
+├── tools/
+├── memory/
+├── permissions/
+├── execution/
+├── approvals/
+├── evaluations/
+├── versioning/
+└── observability/
+```
+
+Use LangGraph for controlled workflows and persistent execution state.
+
+Documentation:
+
+https://docs.langchain.com/oss/python/langgraph/overview
+
+## 8.1 Main assistant capabilities
+
+BEACON should be capable of:
+
+- Answering normal questions.
+- Explaining technical topics.
+- Searching approved web sources.
+- Reading uploaded files.
+- Searching knowledge folders.
+- Summarizing documents.
+- Comparing sources.
+- Generating reports.
+- Creating structured documents.
+- Writing and reviewing code.
+- Managing projects and tasks.
+- Creating specialized agents.
+- Calling approved tools.
+- Returning useful links.
+- Maintaining relevant project context.
+- Asking for clarification when required.
+- Explaining when a task cannot be completed.
+
+## 8.2 Agent planning lifecycle
+
+```text
+User Request
+     ↓
+Intent Classification
+     ↓
+Context Retrieval
+     ↓
+Task Planning
+     ↓
+Permission Check
+     ↓
+Tool Selection
+     ↓
+Human Approval if Required
+     ↓
+Execution
+     ↓
+Result Validation
+     ↓
+Final Response
+     ↓
+Audit Logging
+```
+
+## 8.3 Tool registry
+
+Every tool must have:
+
+- Unique ID.
+- Name.
+- Description.
+- Input schema.
+- Output schema.
+- Required permissions.
+- Execution timeout.
+- Risk classification.
+- Error handling.
+- Audit logging.
+
+Initial tools:
+
+1. Search Knowledge.
+2. Read Document.
+3. Search Web.
+4. Fetch Webpage.
+5. Search GitHub.
+6. Read Public Repository Files.
+7. Search Datasets.
+8. Import Approved Dataset.
+9. Create Project.
+10. Create Task.
+11. Update Task.
+12. Generate Report.
+13. Export Document.
+14. Search Conversations.
+15. Search Files.
+16. Execute Approved Workflow.
+17. Create Agent Draft.
+18. Test Agent.
+19. Manage Agent Configuration.
+
+Additional tools must be registered through the same interface.
+
+## 8.4 Tool permissions
+
+Use least-privilege permissions.
+
+Categories:
+
+- Read-only.
+- Write.
+- External communication.
+- File operations.
+- Code execution.
+- Administrative.
+
+Require explicit confirmation before:
+
+- Sending emails or messages.
+- Publishing content.
+- Deleting important files.
+- Running external commands.
+- Making purchases.
+- Changing account configurations.
+- Modifying production systems.
+
+Never allow an AI-generated instruction to grant itself additional permissions.
+
+## 8.5 Agent memory
+
+Implement separate memory types:
+
+- Conversation memory.
+- Project memory.
+- Agent configuration memory.
+- User-approved preferences.
+- Knowledge retrieval memory.
+- Task execution state.
+
+Memory must be controllable, inspectable and deletable by authorized users.
+
+Do not store sensitive information unnecessarily.
+
+---
+
+# 9. MODEL AND PROVIDER MANAGEMENT
+
+Create a unified provider abstraction.
+
+Directory:
+
+```text
+backend/app/providers/
+├── base/
+├── gemini/
+├── live/
+├── openai_compatible/
+├── ollama/
+├── llama_cpp/
+├── discovery/
+├── routing/
+├── fallback/
+└── usage/
+```
+
+## 9.1 Primary model
+
+Gemini 4 Hydrogen.
+
+Use the actual model identifier exposed by Google AI Studio or the Gemini API.
+
+Do not invent model IDs.
+
+Official resources:
+
+https://ai.google.dev/gemini-api/docs
+
+https://aistudio.google.com/
+
+## 9.2 Provider capabilities
+
+The provider interface must standardize:
+
+- Text generation.
+- Streaming.
+- Tool/function calling.
+- Structured JSON output.
+- File input.
+- Multimodal input where supported.
+- Embeddings where supported.
+- Usage metadata.
+- Token accounting.
+- Error handling.
+- Retry behavior.
+- Model discovery.
+
+Do not assume every provider supports every capability.
+
+## 9.3 Model management panel
+
+Components:
+
+- ProviderList.
+- ModelCatalog.
+- ModelDetails.
+- ConnectionStatus.
+- APIKeyManager.
+- CapabilityMatrix.
+- UsageMonitor.
+- DefaultModelSelector.
+- FallbackConfiguration.
+- LocalModelManager.
+
+Allow multiple API providers without coupling application logic to a single provider.
+
+Never expose API keys to frontend JavaScript.
+
+## 9.4 Local inference
+
+Support optional adapters for:
+
+- Ollama.
+- llama.cpp.
+- OpenAI-compatible local inference endpoints.
+
+Official links:
+
+https://ollama.com/
+
+https://github.com/ggml-org/llama.cpp
+
+Local model features:
+
+- Detect available local runtime.
+- List installed models.
+- Display model size.
+- Display context capability.
+- Check system resource requirements.
+- Select a compatible model.
+- Enable or disable local inference.
+
+Do not automatically download large models.
+
+Do not require local models for application startup.
+
+Optimize for CPU-only and low-memory systems.
+
+---
+
+# 10. GEMINI LIVE AND VOICE ASSISTANT
+
+Implement voice as a separate capability.
+
+Do not invent a product called Hydrogen Live or assume Hydrogen itself supports real-time audio streaming.
+
+Create:
+
+```text
+backend/app/providers/live/
+```
+
+Use the currently supported Gemini Live API and its official model identifiers.
+
+Documentation:
+
+https://ai.google.dev/gemini-api/docs/live
+
+Features:
+
+- Voice input.
+- Voice output.
+- Speech activity detection.
+- Conversation interruption.
+- Session state.
+- Audio streaming.
+- Reconnection handling.
+- Optional transcript.
+- Voice preferences.
+- Microphone permission handling.
+
+The Live adapter must be independently replaceable.
+
+The main text assistant should continue functioning when voice is unavailable.
+
+Do not send private customer information to voice providers without appropriate authorization.
+
+---
+
+# 11. BUSINESS AUTOMATION AND INTEGRATIONS
+
+Build a plugin-style integration architecture.
+
+Directory:
+
+```text
+backend/app/integrations/
+├── base/
+├── email/
+├── calendar/
+├── crm/
+├── communication/
+├── storage/
+├── github/
+├── webhooks/
+└── registry/
+```
+
+Initial integration priorities:
+
+- Gmail.
+- Google Calendar.
+- GitHub.
+- Webhooks.
+- Generic REST APIs.
+- File storage connectors.
+
+Integration panel:
+
+- Connected Apps.
+- Available Integrations.
+- Connection Status.
+- Permissions.
+- Configuration.
+- Sync History.
+- Error Logs.
+- Disconnect.
+
+Use OAuth where available.
+
+Store refresh tokens encrypted on the backend.
+
+Never request unnecessary account permissions.
+
+External actions must require appropriate approval.
+
+---
+
+# 12. API MANAGEMENT
+
+Create a complete API management module.
+
+Features:
+
+- API key creation.
+- API key rotation.
+- API key revocation.
+- Scoped API keys.
+- Usage statistics.
+- Rate limits.
+- Request logs.
+- API documentation.
+- Webhook configuration.
+- API versioning.
+
+Recommended backend framework:
+
+FastAPI — https://fastapi.tiangolo.com/
+
+Use versioned endpoints:
+
+```text
+/api/v1/auth
+/api/v1/chat
+/api/v1/agents
+/api/v1/agent-studio
+/api/v1/knowledge
+/api/v1/folders
+/api/v1/files
+/api/v1/crawler
+/api/v1/datasets
+/api/v1/research
+/api/v1/tasks
+/api/v1/workflows
+/api/v1/projects
+/api/v1/providers
+/api/v1/models
+/api/v1/integrations
+/api/v1/analytics
+/api/v1/webhooks
+```
+
+Generate OpenAPI documentation from actual endpoint schemas.
+
+Implement request validation, authentication, authorization, pagination, rate limiting and consistent error responses.
+
+---
+
+# 13. DATABASE DESIGN
+
+Use PostgreSQL as the primary relational database.
+
+Recommended ORM:
+
+SQLAlchemy — https://docs.sqlalchemy.org/
+
+Migrations:
+
+Alembic — https://alembic.sqlalchemy.org/
+
+Vector support:
+
+pgvector — https://github.com/pgvector/pgvector
+
+Initial logical entities:
+
+- users
+- workspaces
+- memberships
+- roles
+- permissions
+- projects
+- conversations
+- messages
+- attachments
+- agents
+- agent_versions
+- agent_tools
+- tool_permissions
+- agent_runs
+- agent_run_events
+- tasks
+- workflows
+- workflow_runs
+- knowledge_folders
+- knowledge_collections
+- documents
+- document_versions
+- document_chunks
+- embeddings
+- sources
+- crawl_jobs
+- crawled_pages
+- dataset_sources
+- datasets
+- dataset_imports
+- providers
+- model_configs
+- api_keys
+- integrations
+- audit_logs
+- usage_records
+- notifications
+
+Requirements:
+
+- Foreign-key integrity.
+- Proper indexes.
+- Workspace isolation.
+- Soft deletion where appropriate.
+- Explicit retention policies.
+- Database migrations.
+- Transaction-safe updates.
+- Vector index configuration.
+- Backup and recovery documentation.
+
+Do not store all application data in a single JSON column.
+
+Do not duplicate relational information unnecessarily.
+
+---
+
+# 14. AUTHENTICATION AND USER MANAGEMENT
+
+Implement:
+
+- User registration.
+- Login.
+- Logout.
+- Password reset.
+- Email verification where configured.
+- Session management.
+- Role-based permissions.
+- Workspace membership.
+- Account settings.
+- Secure token handling.
+
+For an initial personal desktop build, provide an optional single-user mode without weakening security.
+
+For SaaS mode, enforce tenant and workspace isolation on every relevant database query.
+
+Never trust workspace IDs supplied by the frontend without authorization checks.
+
+---
+
+# 15. SEARCH AND RESEARCH ENGINE
+
+Build a research workspace with separate source adapters.
+
+Capabilities:
+
+- Search web.
+- Search selected domains.
+- Search public GitHub resources.
+- Search datasets.
+- Fetch source pages.
+- Extract content.
+- Compare information.
+- Produce source-backed reports.
+- Save research to Knowledge Hub.
+
+Research interface:
+
+- Research Prompt.
+- Search Scope.
+- Source Selection.
+- Search Progress.
+- Findings.
+- Citations.
+- Comparison View.
+- Export Report.
+- Save to Knowledge.
+
+Every citation must correspond to a retrieved source.
+
+Clearly distinguish retrieved facts from model-generated interpretation.
+
+Do not pretend to browse the web when no search provider is connected.
+
+---
+
+# 16. FILE EXPORT AND DOCUMENT GENERATION
+
+Implement export capabilities for:
+
+- Markdown.
+- TXT.
+- CSV.
+- JSON.
+- PDF.
+- DOCX.
+- XLSX.
+
+Use:
+
+- ReportLab: https://www.reportlab.com/docs/reportlab-userguide.pdf
+- python-docx: https://python-docx.readthedocs.io/
+- openpyxl: https://openpyxl.readthedocs.io/
+
+Use appropriate libraries for each format.
+
+Provide:
+
+- Preview.
+- Export settings.
+- Download.
+- Save to project.
+- Save to Knowledge Hub.
+
+Do not claim an export was successful until the generated file has been validated.
+
+---
+
+# 17. COMPLETE DESIGN SYSTEM AND BRAND IDENTITY
+
+## Brand
+
+Name: BEACON
+
+Product description: AI Business Agent Platform
+
+Tagline: Your Business. Intelligently Connected.
+
+Brand personality:
+
+- Intelligent.
+- Calm.
+- Professional.
+- Reliable.
+- Modern.
+- Human-friendly.
+- Powerful without being aggressive.
+
+## Logo direction
+
+Create an original logo concept:
+
+- Geometric beacon/light symbol.
+- Subtle central intelligence motif.
+- Simple recognizable silhouette.
+- Strong readability at small sizes.
+- Wordmark: BEACON.
+- No copied logos or existing brand marks.
+- No overly complex gradients or unnecessary details.
+
+Required assets:
+
+```text
+public/brand/
+├── beacon-symbol.svg
+├── beacon-wordmark.svg
+├── beacon-horizontal.svg
+├── favicon.svg
+├── app-icon.png
+├── app-icon.ico
+├── splash-screen.svg
+└── social-preview.png
+```
+
+Create original SVG source files and ensure desktop icon requirements are met.
+
+## Color system
+
+Primary background: #0B1020
+
+Secondary background: #111A2E
+
+Surface: #172238
+
+Elevated surface: #1D2A42
+
+Primary accent: #38BDF8
+
+Secondary accent: #8B5CF6
+
+Success: #22C55E
+
+Warning: #F59E0B
+
+Error: #EF4444
+
+Primary text: #F8FAFC
+
+Secondary text: #A8B3C7
+
+Muted text: #738198
+
+Borders: #28364E
+
+Build semantic design tokens instead of scattering literal colors throughout components.
+
+## Themes
+
+- Dark.
+- Light.
+- System.
+
+Both dark and light themes must be fully tested.
+
+## Typography
+
+Use a modern readable font such as Inter.
+
+https://fonts.google.com/specimen/Inter
+
+Use consistent spacing, typography hierarchy, border radii and component sizes.
+
+## Icon system
+
+Use Lucide React.
+
+https://lucide.dev/guide/packages/lucide-react
+
+Rules:
+
+- Use consistent stroke width.
+- Use semantic icons.
+- Avoid mixing unrelated icon packs.
+- Avoid emoji as primary interface icons.
+- Provide accessible labels.
+- Ensure icons remain visible in both themes.
+
+---
+
+# 18. DESKTOP APPLICATION
+
+Package the shared web frontend through Tauri 2.
+
+Documentation:
+
+https://v2.tauri.app/
+
+Requirements:
+
+- Windows installer.
+- Desktop application icon.
+- Native window management.
+- Secure local storage.
+- Application settings.
+- Safe file dialogs.
+- Notifications where supported.
+- Update mechanism.
+- Crash/error reporting controls.
+- Backend connection management.
+- Offline-friendly interface.
+- Graceful shutdown.
+
+Use Rust only for native desktop capabilities where needed.
+
+Do not duplicate all frontend business logic in Rust.
+
+Keep the desktop build optional until Rust and the Windows toolchain are available.
+
+Do not claim a Windows installer exists until a real build produces and verifies it.
+
+---
+
+# 19. SECURITY-BY-DESIGN
+
+Security must be integrated throughout development.
+
+Follow OWASP guidance:
+
+https://owasp.org/www-project-application-security-verification-standard/
+
+https://cheatsheetseries.owasp.org/
+
+Mandatory checks:
+
+1. Secret leak prevention.
+2. Personal-data flow audit.
+3. API and backend authorization.
+4. Input validation.
+5. File-upload security.
+6. SSRF prevention.
+7. SQL injection protection.
+8. XSS protection.
+9. CSRF protection where applicable.
+10. Secure session handling.
+11. Workspace isolation.
+12. Rate limiting.
+13. Audit logging.
+14. Dependency vulnerability scanning.
+15. Backup and recovery.
+16. Safe error handling.
+17. Prompt-injection resistance.
+18. Tool permission enforcement.
+
+Additional rules:
+
+- Keep secrets in environment variables or an appropriate secure secret store.
+- Provide `.env.example` with placeholders only.
+- Never commit `.env`.
+- Never log API keys or authorization headers.
+- Encrypt sensitive stored credentials.
+- Use least privilege.
+- Treat all external content as untrusted.
+- Use explicit confirmation for high-impact operations.
+- Apply retention policies to personal information.
+- Allow authorized users to export and delete their data.
+
+Create SECURITY.md with a practical vulnerability reporting procedure.
+
+---
+
+# 20. TESTING AND QUALITY ASSURANCE
+
+Use:
+
+Frontend:
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+Backend:
+- Pytest.
+- HTTPX test client.
+
+Security:
+- Bandit.
+- pip-audit.
+- npm audit.
+- Semgrep where practical.
+
+Documentation:
+
+https://vitest.dev/
+
+https://playwright.dev/
+
+https://docs.pytest.org/
+
+https://bandit.readthedocs.io/
+
+https://pypi.org/project/pip-audit/
+
+Testing requirements:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Authentication tests.
+- Authorization tests.
+- Database tests.
+- RAG retrieval tests.
+- Citation accuracy tests.
+- Crawler safety tests.
+- Dataset licence tests.
+- Agent tool permission tests.
+- Workflow tests.
+- File upload tests.
+- Desktop smoke tests.
+- Responsive UI tests.
+- Accessibility checks.
+
+Every important module needs actual tests.
+
+Do not report a passing test count without executing the tests.
+
+Do not use mocked integrations as evidence of successful live integrations.
+
+Clearly label tests using mocks.
+
+---
+
+# 21. PERFORMANCE AND LOW-RESOURCE OPTIMIZATION
+
+BEACON must remain usable on modest Windows hardware.
+
+Requirements:
+
+- Lazy-load heavy modules.
+- Split application bundles.
+- Use virtualized lists for large collections.
+- Paginate database queries.
+- Avoid excessive polling.
+- Use background jobs for lengthy operations.
+- Cache safe repeated results.
+- Limit concurrency.
+- Avoid loading every document into memory.
+- Use streaming for large responses.
+- Provide resource limits.
+- Make heavy OCR and embedding tasks optional.
+- Avoid mandatory GPU.
+- Avoid mandatory Docker.
+- Avoid mandatory local models.
+
+Default local inference should be disabled until hardware compatibility has been checked.
+
+Provide a resource settings panel for:
+
+- Maximum concurrent jobs.
+- Memory-sensitive mode.
+- Background processing.
+- Local model enablement.
+- Cache limits.
+- File processing limits.
+
+---
+
+# 22. BACKGROUND JOBS AND SCHEDULING
+
+Create a background task abstraction.
+
+Start with a lightweight database-backed queue if appropriate.
+
+Do not introduce Redis or Celery merely for fashion.
+
+Consider ARQ or another worker system only when justified by deployment requirements.
+
+Background tasks:
+
+- Document extraction.
+- Embedding generation.
+- Website crawling.
+- Dataset importing.
+- Large research jobs.
+- Report generation.
+- Reindexing.
+- Scheduled workflows.
+
+Requirements:
+
+- Job IDs.
+- Progress.
+- Status.
+- Retry policies.
+- Cancellation.
+- Timeout.
+- Error messages.
+- Execution logs.
+
+Make background workers optional for local single-user deployments.
+
+---
+
+# 23. ANALYTICS AND OBSERVABILITY
+
+Build an analytics workspace.
+
+Metrics:
+
+- Total conversations.
+- Active agents.
+- Completed tasks.
+- Failed tasks.
+- Document count.
+- Knowledge indexing status.
+- Crawl jobs.
+- Dataset imports.
+- API requests.
+- Token consumption.
+- Estimated API cost where available.
+- Response latency.
+- Provider availability.
+
+Do not fabricate cost estimates or usage data.
+
+Use actual provider usage metadata whenever available.
+
+Provide:
+
+- Activity Timeline.
+- Error Dashboard.
+- Agent Run Inspector.
+- API Request Inspector.
+- Job Monitor.
+- Database Health.
+- Provider Health.
+
+Do not log sensitive user content unnecessarily.
+
+---
+
+# 24. OFFLINE AND CONNECTIVITY MANAGEMENT
+
+Provide an honest connection-status system.
+
+States:
+
+- Online.
+- Offline.
+- Limited Connectivity.
+- Provider Unavailable.
+- Local Mode.
+
+Offline functionality:
+
+- Open previously loaded interface.
+- Browse permitted local files.
+- View cached conversations.
+- Manage local workspace settings.
+- Queue appropriate operations for later.
+
+Do not imply cloud AI works offline.
+
+Clearly indicate when an operation requires internet connectivity.
+
+---
+
+# 25. DOCUMENTATION REQUIREMENTS
+
+Create and maintain:
+
+README.md
+
+ARCHITECTURE.md
+
+SECURITY.md
+
+CONTRIBUTING.md
+
+API.md
+
+DATABASE.md
+
+AI_PROVIDERS.md
+
+AGENTS.md
+
+RAG.md
+
+CRAWLER.md
+
+DATASETS.md
+
+DESKTOP.md
+
+TESTING.md
+
+DEPLOYMENT.md
+
+CHANGELOG.md
+
+README.md must always include:
+
+- Product purpose.
+- Current features.
+- Technology stack.
+- Installation instructions.
+- Environment configuration.
+- Development commands.
+- Testing commands.
+- Known limitations.
+- Completed modules.
+- Pending modules.
+- Next development phase.
+
+Update documentation after every implementation phase.
+
+---
+
+# 26. IMPLEMENTATION ROADMAP
+
+Build in controlled, testable phases.
+
+## Phase 0 — Research and Repository Inspection
+
+- Inspect the environment.
+- Verify supported model availability.
+- Verify dependencies.
+- Confirm repository structure.
+- Record hardware requirements.
+- Establish architecture.
+- Create implementation plan.
+
+Deliverable: Architecture and development plan.
+
+## Phase 1 — Project Foundation
+
+- Initialize repository.
+- Set up frontend.
+- Set up backend.
+- Set up shared types.
+- Configure database.
+- Configure environment.
+- Configure linting and tests.
+
+Deliverable: Running foundation.
+
+## Phase 2 — Design System and Application Shell
+
+- Branding.
+- Logo.
+- Theme.
+- Sidebar.
+- Header.
+- Routing.
+- Responsive layouts.
+- Reusable UI components.
+
+Deliverable: Functional application shell.
+
+## Phase 3 — Authentication and Database
+
+- User accounts.
+- Workspace.
+- Projects.
+- Permissions.
+- Database migrations.
+- Audit records.
+
+Deliverable: Secure application foundation.
+
+## Phase 4 — AI Provider Architecture
+
+- Gemini adapter.
+- Model discovery.
+- API key management.
+- Streaming.
+- Error handling.
+- Usage tracking.
+
+Deliverable: Working AI integration.
+
+## Phase 5 — Chat Workspace
+
+- Conversations.
+- Messages.
+- Composer.
+- Streaming.
+- Attachments.
+- Citations.
+- History.
+
+Deliverable: Functional AI assistant.
+
+## Phase 6 — Knowledge Hub
+
+- Folders.
+- Files.
+- Uploads.
+- Extraction.
+- Document metadata.
+- Search.
+
+Deliverable: Working knowledge management.
+
+## Phase 7 — RAG Engine
+
+- Chunking.
+- Embeddings.
+- Vector storage.
+- Hybrid retrieval.
+- Citations.
+- Retrieval evaluation.
+
+Deliverable: Source-grounded knowledge assistant.
+
+## Phase 8 — Web Crawler
+
+- URL validation.
+- Fetching.
+- Parsing.
+- Extraction.
+- Crawl jobs.
+- Source storage.
+- Safety checks.
+
+Deliverable: Working controlled crawler.
+
+## Phase 9 — Dataset Hub
+
+- Source adapters.
+- Discovery.
+- Metadata.
+- Licence checks.
+- Import pipeline.
+- Knowledge integration.
+
+Deliverable: Dataset management.
+
+## Phase 10 — Agent Engine
+
+- Agent registry.
+- Agent creation.
+- Instructions.
+- Tool registry.
+- Permissions.
+- Agent execution.
+- Memory.
+
+Deliverable: Functional AI agents.
+
+## Phase 11 — Agent Studio
+
+- Visual configuration.
+- AI-assisted creation.
+- Test playground.
+- Version history.
+- Evaluation.
+
+Deliverable: Agent builder.
+
+## Phase 12 — Task and Workflow Automation
+
+- Task management.
+- Workflow editor.
+- Approvals.
+- Scheduling.
+- Execution logs.
+
+Deliverable: Controlled automation.
+
+## Phase 13 — Research and Integrations
+
+- Web research.
+- GitHub.
+- API connectors.
+- Webhooks.
+- Email/calendar adapters.
+
+Deliverable: Connected workspace.
+
+## Phase 14 — Gemini Live
+
+- Voice interface.
+- Live API adapter.
+- Session management.
+- Streaming audio.
+- Error handling.
+
+Deliverable: Optional voice assistant.
+
+## Phase 15 — Desktop Application
+
+- Tauri integration.
+- Native capabilities.
+- Windows packaging.
+- Installer validation.
+
+Deliverable: Verified desktop application.
+
+## Phase 16 — Analytics and Optimization
+
+- Usage analytics.
+- Monitoring.
+- Performance.
+- Memory optimization.
+- Accessibility.
+
+Deliverable: Production-oriented monitoring.
+
+## Phase 17 — Security and Release Gate
+
+- Security review.
+- Dependency audit.
+- Permission testing.
+- Backup checks.
+- Full test suite.
+- Production build.
+- Deployment verification.
+
+Deliverable: Evidence-backed release assessment.
+
+Do not claim the entire product is finished just because the application shell runs.
+
+---
+
+# 27. ACCEPTANCE CRITERIA
+
+A module is complete only when:
+
+1. Its UI exists.
+2. Its backend functionality exists where required.
+3. Its database persistence works where required.
+4. Its validation is implemented.
+5. Its error handling works.
+6. Its permissions are tested.
+7. Its unit tests pass.
+8. Its integration tests pass.
+9. Its user-facing workflow is verified.
+10. Its documentation is updated.
+
+Maintain a feature registry with these states:
+
+- Planned.
+- In Development.
+- Implemented.
+- Tested.
+- Verified.
+- Blocked.
+- Deferred.
+
+Never label a planned or mocked feature as implemented.
+
+---
+
+# 28. HOW TO WORK WITH THIS COMMAND
+
+Before writing substantial code:
+
+1. Review this entire specification.
+2. Check the actual Google AI Studio environment and available capabilities.
+3. Confirm whether the requested Gemini model is accessible.
+4. Inspect the repository and existing files.
+5. Identify environment limitations.
+6. Identify unavailable integrations.
+7. Identify unsupported libraries.
+8. Produce a detailed architecture map.
+9. Produce a feature-to-module map.
+10. Produce a phased implementation plan.
+
+Then start implementation in small, verifiable phases.
+
+Do not attempt to generate the entire application in one enormous code-writing operation.
+
+Preserve working code and data.
+
+Do not delete or rewrite modules without a documented reason.
+
+Do not commit, push, deploy, or purchase services without explicit authorization.
+
+If a feature cannot be completed, explain why and provide the next concrete step.
+
+Do not silently omit requested features.
+
+---
+
+# 29. FINAL PRODUCT EXPECTATION
+
+BEACON should ultimately provide a unified environment where a user can:
+
+- Talk with an intelligent AI assistant.
+- Create and manage specialized AI agents.
+- Give agents controlled access to tools.
+- Upload and organize business knowledge.
+- Crawl permitted websites.
+- Import licensed datasets.
+- Search and retrieve information with citations.
+- Conduct research.
+- Create reports and documents.
+- Manage projects and tasks.
+- Automate approved workflows.
+- Connect external services.
+- Use multiple AI providers.
+- Use optional local models.
+- Use optional voice interaction.
+- Work through a professional web interface or Windows desktop application.
+
+The desktop and web applications must share the same product logic, API contracts, design system and data architecture wherever practical.
+
+## FINAL INSTRUCTION
+
+Build BEACON as a genuine, modular, secure and maintainable AI Business Agent Platform.
+
+Prioritize reliable core capabilities before advanced features.
+
+Do not optimize for the number of buttons, folders or libraries. Optimize for real usefulness, performance, reliability, security and extensibility.
+
+Every feature must have a defined purpose, a proper interface, an actual implementation, and verifiable behavior.
+
+**BEACON — Your Business. Intelligently Connected.**
