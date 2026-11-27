@@ -1,0 +1,356 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && ownerId == request.auth.uid;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'theme', 'defaultModel', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'theme', 'defaultModel', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.theme in ['dark', 'light', 'system']
+        && data.defaultModel is string && data.defaultModel.size() >= 1 && data.defaultModel.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'description', 'instructions', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'description', 'instructions', 'status', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.description is string && data.description.size() <= 2000
+        && data.instructions is string && data.instructions.size() <= 8000
+        && data.status in ['active', 'paused', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'agentId', 'title', 'model', 'pinned', 'archived', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'projectId', 'agentId', 'title', 'model', 'pinned', 'archived', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId.size() <= 128
+        && data.agentId is string && data.agentId.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 80
+        && data.pinned is bool
+        && data.archived is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['ownerId', 'role', 'content', 'model', 'citationsCount', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'role', 'content', 'model', 'citationsCount', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.role in ['user', 'assistant', 'system']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 64000
+        && data.model is string && data.model.size() <= 80
+        && data.citationsCount is int && data.citationsCount >= 0 && data.citationsCount <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAgent(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'category', 'description', 'instructions', 'model', 'tools', 'knowledgeScope', 'isActive', 'version', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'category', 'description', 'instructions', 'model', 'tools', 'knowledgeScope', 'isActive', 'version', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.description is string && data.description.size() <= 1000
+        && data.instructions is string && data.instructions.size() >= 1 && data.instructions.size() <= 12000
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 80
+        && data.tools is list && data.tools.size() <= 25
+        && (data.tools.size() == 0 || (data.tools[0] is string && data.tools[0].size() <= 64))
+        && data.knowledgeScope is string && data.knowledgeScope.size() <= 128
+        && data.isActive is bool
+        && data.version is int && data.version >= 1 && data.version <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKnowledgeFolder(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'folderType', 'parentId', 'description', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'folderType', 'parentId', 'description', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.folderType in ['personal', 'workspace', 'project', 'agent', 'crawled', 'dataset', 'shared']
+        && data.parentId is string && data.parentId.size() <= 128
+        && data.description is string && data.description.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKnowledgeDoc(data) {
+      return data.keys().hasAll(['ownerId', 'folderId', 'title', 'sourceType', 'sourceUrl', 'mimeType', 'content', 'summary', 'chunkCount', 'status', 'license', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'folderId', 'title', 'sourceType', 'sourceUrl', 'mimeType', 'content', 'summary', 'chunkCount', 'status', 'license', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.folderId is string && data.folderId.size() >= 1 && data.folderId.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && data.sourceType in ['upload', 'crawl', 'dataset', 'research', 'drive']
+        && data.sourceUrl is string && data.sourceUrl.size() <= 1000
+        && data.mimeType is string && data.mimeType.size() <= 120
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 120000
+        && data.summary is string && data.summary.size() <= 2000
+        && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 500
+        && data.status in ['indexed', 'processing', 'error']
+        && data.license is string && data.license.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKnowledgeChunk(data, docId) {
+      return data.keys().hasAll(['ownerId', 'docId', 'chunkIndex', 'text', 'embedding', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'docId', 'chunkIndex', 'text', 'embedding', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.docId is string && data.docId == docId
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 500
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 8000
+        && data.embedding is list && data.embedding.size() <= 3072
+        && (data.embedding.size() == 0 || data.embedding[0] is number)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTaskWorkflow(data) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'agentId', 'title', 'description', 'priority', 'status', 'requiresApproval', 'steps', 'output', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'projectId', 'agentId', 'title', 'description', 'priority', 'status', 'requiresApproval', 'steps', 'output', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId.size() <= 128
+        && data.agentId is string && data.agentId.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 2000
+        && data.priority in ['low', 'medium', 'high', 'urgent']
+        && data.status in ['draft', 'pending_approval', 'queued', 'running', 'completed', 'failed', 'cancelled']
+        && data.requiresApproval is bool
+        && data.steps is list && data.steps.size() <= 20
+        && (data.steps.size() == 0 || (data.steps[0] is string && data.steps[0].size() <= 200))
+        && data.output is string && data.output.size() <= 32000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCrawlJob(data) {
+      return data.keys().hasAll(['ownerId', 'startUrl', 'allowedDomain', 'status', 'pagesFetched', 'folderId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'startUrl', 'allowedDomain', 'status', 'pagesFetched', 'folderId', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.startUrl is string && data.startUrl.size() >= 1 && data.startUrl.size() <= 1000
+        && data.allowedDomain is string && data.allowedDomain.size() >= 1 && data.allowedDomain.size() <= 255
+        && data.status in ['running', 'completed', 'failed', 'blocked']
+        && data.pagesFetched is int && data.pagesFetched >= 0 && data.pagesFetched <= 500
+        && data.folderId is string && data.folderId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['ownerId', 'action', 'module', 'summary', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'action', 'module', 'summary', 'status', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 120
+        && data.module is string && data.module.size() >= 1 && data.module.size() <= 80
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 1000
+        && data.status in ['success', 'warning', 'error']
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && userId == request.auth.uid;
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidId(userId) && userId == request.auth.uid
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(userId) && userId == request.auth.uid
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'theme', 'defaultModel', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /projects/{projectId} {
+      allow get: if isSignedIn() && isValidId(projectId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(projectId) && isOwner(existing().ownerId)
+        && isValidProject(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'instructions', 'status', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(projectId) && isOwner(existing().ownerId);
+    }
+
+    match /conversations/{conversationId} {
+      allow get: if isSignedIn() && isValidId(conversationId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(conversationId) && isOwner(existing().ownerId)
+        && isValidConversation(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['projectId', 'agentId', 'title', 'model', 'pinned', 'archived', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(conversationId) && isOwner(existing().ownerId);
+
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && isValidId(conversationId) && isValidId(messageId)
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.ownerId == request.auth.uid;
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(conversationId) && isValidId(messageId)
+          && isValidMessage(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/conversations/$(conversationId))
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.ownerId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isValidId(conversationId) && isValidId(messageId)
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    match /agents/{agentId} {
+      allow get: if isSignedIn() && isValidId(agentId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(agentId)
+        && isValidAgent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(agentId) && isOwner(existing().ownerId)
+        && isValidAgent(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'description', 'instructions', 'model', 'tools', 'knowledgeScope', 'isActive', 'version', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(agentId) && isOwner(existing().ownerId);
+    }
+
+    match /knowledge_folders/{folderId} {
+      allow get: if isSignedIn() && isValidId(folderId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(folderId)
+        && isValidKnowledgeFolder(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(folderId) && isOwner(existing().ownerId)
+        && isValidKnowledgeFolder(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'folderType', 'parentId', 'description', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(folderId) && isOwner(existing().ownerId);
+    }
+
+    match /knowledge_docs/{docId} {
+      allow get: if isSignedIn() && isValidId(docId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(docId)
+        && isValidKnowledgeDoc(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(docId) && isOwner(existing().ownerId)
+        && isValidKnowledgeDoc(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['folderId', 'title', 'summary', 'chunkCount', 'status', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(docId) && isOwner(existing().ownerId);
+
+      match /chunks/{chunkId} {
+        allow get: if isSignedIn() && isValidId(docId) && isValidId(chunkId)
+          && get(/databases/$(database)/documents/knowledge_docs/$(docId)).data.ownerId == request.auth.uid;
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(docId) && isValidId(chunkId)
+          && isValidKnowledgeChunk(incoming(), docId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/knowledge_docs/$(docId))
+          && get(/databases/$(database)/documents/knowledge_docs/$(docId)).data.ownerId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isValidId(docId) && isValidId(chunkId)
+          && get(/databases/$(database)/documents/knowledge_docs/$(docId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    match /tasks/{taskId} {
+      allow get: if isSignedIn() && isValidId(taskId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(taskId)
+        && isValidTaskWorkflow(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(taskId) && isOwner(existing().ownerId)
+        && !(existing().status in ['completed', 'cancelled'])
+        && isValidTaskWorkflow(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['projectId', 'agentId', 'title', 'description', 'priority', 'status', 'requiresApproval', 'steps', 'output', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(taskId) && isOwner(existing().ownerId);
+    }
+
+    match /crawl_jobs/{jobId} {
+      allow get: if isSignedIn() && isValidId(jobId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(jobId)
+        && isValidCrawlJob(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(jobId) && isOwner(existing().ownerId)
+        && isValidCrawlJob(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'pagesFetched', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(jobId) && isOwner(existing().ownerId);
+    }
+
+    match /audit_logs/{logId} {
+      allow get: if isSignedIn() && isValidId(logId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(logId)
+        && isValidAuditLog(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

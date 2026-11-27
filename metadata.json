@@ -1,6 +1,11 @@
 {
-  "name": "",
-  "description": "",
-  "requestFramePermissions": [],
-  "majorCapabilities": []
+  "name": "BEACON",
+  "description": "Your Business. Intelligently Connected. — AI Business Agent & Spatial Workspace powered by Gemini, Firebase, Google Workspace, and XR Blocks.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

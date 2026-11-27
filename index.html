@@ -3,16 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-    <meta name="description" content="An application built with Google AI Studio." />
-    <meta property="og:title" content="My Google AI Studio App" />
-    <meta property="og:description" content="An application built with Google AI Studio." />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('beacon_theme') || 'dark';
+          var resolved =
+            pref === 'system'
+              ? window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+              : pref === 'light'
+                ? 'light'
+                : 'dark';
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(resolved);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>BEACON — AI Business Agent &amp; Intelligent Workspace</title>
+    <meta
+      name="description"
+      content="Your Business. Intelligently Connected. — AI Business Agent & Spatial Workspace powered by Gemini, Firebase, Google Workspace, and XR Blocks."
+    />
+    <meta property="og:title" content="BEACON — AI Business Agent &amp; Intelligent Workspace" />
+    <meta
+      property="og:description"
+      content="Your Business. Intelligently Connected. — AI Business Agent & Spatial Workspace powered by Gemini, Firebase, Google Workspace, and XR Blocks."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="beacon-root"></div>
     <script type="module" src="/src/index.ts"></script>
   </body>
 </html>
